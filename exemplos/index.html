@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mapa-br-svg: exemplo</title>
+  <style>
+    :root { color-scheme: light; --texto: #1f2328; --suave: #59636e; --fundo: #f6f8fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fundo); }
+    main { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #d1d9e0; border-radius: 12px; padding: 24px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    p { margin: 0 0 16px; color: var(--suave); }
+    .controles { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 16px; }
+    label { display: flex; gap: 6px; align-items: center; font-size: .95rem; }
+    #mapa svg, #mapa img { width: 100%; height: auto; display: block; }
+    small { display: block; margin-top: 16px; color: var(--suave); }
+    code { background: var(--fundo); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>mapa-br-svg</h1>
+  <p>Mapa coroplético do Brasil por UF gerado como string SVG, sem dependências.</p>
+
+  <div class="controles" id="controles" hidden>
+    <label>Escala
+      <select id="escala">
+        <option value="quantis">Quantis</option>
+        <option value="linear">Intervalos iguais</option>
+      </select>
+    </label>
+    <label>Cores
+      <select id="paleta">
+        <option value="azul">Azul</option>
+        <option value="verde">Verde</option>
+        <option value="laranja">Laranja</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Sem servidor (file://) o navegador bloqueia o import do módulo; fica a imagem pronta. -->
+  <div id="mapa"><img src="exemplo.svg" alt="Mapa do Brasil com a população estimada por UF"></div>
+
+  <small>
+    Dados: IBGE, Estimativas da População (agregado 6579), população residente estimada por UF.
+    Para o mapa interativo, sirva a pasta do projeto, por exemplo com
+    <code>python3 -m http.server</code>, e abra <code>/exemplos/</code>.
+  </small>
+</main>
+
+<script type="module">
+  import { mapaBrasil, escalaQuantis, escalaLinear } from '../src/index.js';
+  import { ano, populacao } from './populacao.js';
+
+  const paletas = {
+    azul: ['#d6e6f4', '#9ecae1', '#6baed6', '#3182bd', '#08519c'],
+    verde: ['#d9f0d3', '#a6dba0', '#5aae61', '#1b7837', '#00441b'],
+    laranja: ['#fee6ce', '#fdae6b', '#fd8d3c', '#e6550d', '#a63603'],
+  };
+  const milhoes = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+  const $ = (id) => document.getElementById(id);
+
+  function desenhar() {
+    const cores = paletas[$('paleta').value];
+    const escala = $('escala').value === 'linear' ? escalaLinear(populacao, cores) : escalaQuantis(populacao, cores);
+    $('mapa').innerHTML = mapaBrasil({
+      valores: populacao,
+      cores: escala,
+      titulo: `População estimada por UF (IBGE, ${ano})`,
+      formatar: (v) => `${milhoes.format(v / 1e6)} mi`,
+      largura: 700,
+    });
+  }
+
+  $('controles').hidden = false;
+  $('escala').addEventListener('change', desenhar);
+  $('paleta').addEventListener('change', desenhar);
+  desenhar();
+</script>
+</body>
+</html>

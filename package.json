@@ -1,0 +1,49 @@
+{
+  "name": "@pefalne/mapa-br-svg",
+  "version": "1.0.0",
+  "description": "Mapa coroplético do Brasil por UF em SVG, sem dependências e sem chave de API. Malha oficial do IBGE.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./dados": "./src/dados-uf.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "gerar:dados": "node scripts/gerar-dados.mjs",
+    "gerar:exemplo": "node scripts/gerar-exemplo.mjs"
+  },
+  "keywords": [
+    "brasil",
+    "mapa",
+    "svg",
+    "coropletico",
+    "choropleth",
+    "ibge",
+    "uf",
+    "estados",
+    "dashboard"
+  ],
+  "author": "Pedro Francisco Alves Neto",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pefalne/mapa-br-svg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pefalne/mapa-br-svg/issues"
+  },
+  "homepage": "https://github.com/pefalne/mapa-br-svg#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false
+}
