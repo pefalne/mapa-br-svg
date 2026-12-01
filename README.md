@@ -1,5 +1,7 @@
 # mapa-br-svg
 
+[![CI](https://img.shields.io/github/actions/workflow/status/pefalne/mapa-br-svg/ci.yml?branch=main&label=CI)](https://github.com/pefalne/mapa-br-svg/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/mapa-br-svg/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/mapa-br-svg/actions/workflows/codeql.yml)
+
 Mapa coroplético do Brasil por UF, gerado como **string SVG**. Feito para dashboards, relatórios e páginas estáticas.
 
 - Sem dependências em runtime, ESM puro (Node 18+ e navegador).
